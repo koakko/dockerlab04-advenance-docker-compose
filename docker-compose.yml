@@ -1,0 +1,63 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: fend:1.0
+    ports:
+      - "8080:80"
+    networks:
+      - zlnet
+    cpus: '0.5'
+    mem_limit: 512m
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    container_name: myfend
+  
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: bend:1.0
+    ports: 
+      - "5000:5000"
+    networks:
+      - zlnet
+    cpus: '0.5'
+    mem_limit: 512m
+    container_name: mybend
+    depends_on:
+      database:
+        condition: service_healthy
+  
+  database:
+    image: mysql
+    ports: 
+      - "3306:3306"
+    networks:
+      - zlnet
+    environment:
+      MYSQL_ROOT_PASSWORD: ${dbpwd}
+      MYSQL_DATABASE: $(dbt})
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - dbdata:/var/lib/mysql
+    cpus: '1.0'
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    container_name: mydb
+
+networks:
+  zlnet:
+    driver: bridge
+
+volumes:
+  dbdata:
+    external: true

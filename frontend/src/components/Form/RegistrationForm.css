@@ -1,0 +1,117 @@
+.cyber-form-container {
+  width: 100%;
+  max-width: 400px;               /* နည်းနည်း သေးအောင် ချိန်ထားတယ် */
+  padding: 40px 35px;             /* padding လျှော့ပြီး အတွင်းနေရာ သင့်တော်အောင် */
+  background: rgba(10, 20, 40, 0.4);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  box-shadow: 0 0 50px rgba(0, 255, 255, 0.2);
+  position: relative;
+  z-index: 2;
+
+  /* အဓိက fix - စခရင်အလယ်မှာ ဗဟိုချ၊ အပေါ်အောက် မကပ်ဘဲ မြင်ရအောင် */
+  margin: 8vh auto 8vh auto;      /* အပေါ်အောက် ၈% ခွာပြီး ဗဟိုချ */
+  min-height: auto;               /* မလိုအပ်ဘဲ မကြီးအောင် */
+}
+
+.cyber-title {
+  font-size: 2.8rem;              /* ခေါင်းစဉ်နည်းနည်း သေးအောင် */
+  text-align: center;
+  margin-bottom: 40px;            /* အောက်ခွာမှု လျှော့ */
+  background: linear-gradient(90deg, #00ffff, #ff00ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+  letter-spacing: 6px;
+}
+
+.cyber-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;                      /* input တွေ ကြား နည်းနည်း သေးအောင် */
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 16px 18px;             /* padding နည်းနည်း လျှော့ */
+  background: transparent;
+  border: 2px solid rgba(0, 255, 255, 0.5);
+  border-radius: 12px;
+  color: #e0ffff;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  transition: all 0.4s;
+  box-sizing: border-box;
+}
+
+.input-group input::placeholder {
+  color: rgba(0, 255, 255, 0.7);
+  text-transform: uppercase;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+}
+
+.glow {
+  position: absolute;
+  top: 0; left: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #00ffff);
+  border-radius: 12px;
+  transition: width 0.5s;
+}
+
+.input-group input:focus ~ .glow {
+  width: 100%;
+}
+
+.cyber-button {
+  position: relative;
+  width: 100%;
+  padding: 16px 18px;             /* button လည်း padding လျှော့ */
+  background: transparent;
+  border: 2px solid #00ffff;
+  border-radius: 12px;
+  color: #00ffff;
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+  box-sizing: border-box;
+}
+
+.cyber-button:hover {
+  color: #000;
+  box-shadow: 0 0 50px #00ffff;
+  transform: translateY(-3px);
+}
+
+.cyber-button span {
+  position: relative;
+  z-index: 2;
+}
+
+.button-glow {
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, #00ffff, transparent);
+  transition: left 0.8s;
+}
+
+.cyber-button:hover .button-glow {
+  left: 100%;
+}
